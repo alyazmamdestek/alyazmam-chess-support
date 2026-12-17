@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>Hesap silme · ALYAZMAM Chess</title>
+  <link rel="icon" href="data:,">
+  <style>
+:root {
+  color: #202726; background: #f7f8f4; font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+  --ink: #202726; --muted: #4e5c57; --line: #dce4dc; --green: #234e3b; --paper: #fff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #2f7358; outline-offset: 3px; }
+.top { background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-inner, .layout, footer { max-width: 1140px; margin: 0 auto; }
+.top-inner { display:flex; align-items:center; justify-content:space-between; padding: 16px 32px; }
+.brand { display: inline-flex; gap: 11px; align-items:center; color: var(--ink); font-weight: 750; letter-spacing:.06em; text-decoration: none; }
+.brand small { margin-left: 4px; color: var(--muted); font-weight: 600; }
+.mark { display:grid; place-items:center; width:39px; height:39px; border-radius: 12px; color:#fff; background:var(--green); font-size:26px; }
+.languages { display:flex; padding:3px; gap:2px; border:1px solid var(--line); border-radius:10px; }
+.languages button { min-width:40px; min-height:36px; border:0; border-radius:7px; background:none; color:var(--muted); font-weight:700; }
+.languages button[aria-pressed="true"] { background:#e7efe7; color:#174332; }
+.layout { display:grid; grid-template-columns:minmax(240px, 1fr) minmax(0, 1.45fr); column-gap: clamp(30px, 6.5vw, 95px); padding: 53px 32px 42px; }
+h1,h2,p { margin:0; }
+h1 { font-weight: 730; letter-spacing:-.055em; line-height:1.06; font-size:clamp(2.65rem, 5.8vw, 4.55rem); }
+.lead { margin:22px 0 34px; font-size:1.12rem; line-height:1.55; color:var(--muted); max-width: 32ch; }
+.information { border-top:1px solid var(--line); padding-top:22px; }
+.information h2 { font-size:1rem; }
+.information p { margin:6px 0 20px; color:var(--muted); }
+.actions { display:grid; gap:15px; min-width:0; }
+.preview { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#e8efe6; color:#284c3a; font-size:.88rem; font-weight:600; }
+.card { padding:22px; border:1px solid var(--line); border-radius:15px; background:var(--paper); }
+.card h2 { font-size:1.27rem; letter-spacing:-.022em; }
+.card p { margin-top:5px; color:var(--muted); font-size:.94rem; }
+.card label:not(.confirmation) { display:block; margin:16px 0 5px; font-size:.9rem; font-weight:650; }
+input:not([type="checkbox"]), select { min-width:0; width:100%; min-height:44px; padding:8px 11px; background:var(--paper); color:var(--ink); border:1px solid #aebcb3; border-radius:8px; }
+button.primary, button.secondary { min-height:44px; padding:8px 15px; border-radius:8px; border:1px solid var(--green); font-weight:650; }
+.primary { background:var(--green); color:white; }
+.primary.danger { background:#862e35; border-color:#862e35; }
+.secondary { color:var(--green); background:white; }
+#verify, #submit, #download { margin-top:12px; }
+.confirmation { display:flex; align-items:flex-start; gap:9px; margin-top:15px; }
+.confirmation input { min-width:18px; min-height:18px; accent-color:var(--green); }
+.status-controls { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:start; gap:8px; }
+.feedback, .issued { padding:10px 12px; margin-top:12px; border-radius:8px; background:#e9f2ea; color:#204a36; overflow-wrap:anywhere; }
+.feedback[data-tone="error"] { background:#faeeeb; color:#782831; }
+.guest summary { font-weight:700; }
+.guest p:first-of-type { margin-top:12px; }
+footer { padding:18px 32px 27px; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+@media(max-width:720px) {
+  .layout { grid-template-columns: 1fr; gap:14px; padding:29px 16px 27px; }
+  .top-inner, footer { padding-left:16px; padding-right:16px; }
+  .lead { max-width:none; margin:12px 0 20px; }
+  .card { padding:16px; }
+  .information { padding-top:15px; }
+}
+@media(max-width:400px) {
+  .status-controls { grid-template-columns:minmax(0, 1fr); }
+  .status-controls button { justify-self:start; }
+}
+
+  </style>
+
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">♞</span><span>ALYAZMAM <small>CHESS</small></span></a>
+      <nav class="languages" aria-label="Language"><a href="#tr">Türkçe</a> <a href="#en">English</a></nav>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="intro">
+      <h1 data-text="title">Hesap silme</h1>
+      <p class="lead" data-text="lead">ALYAZMAM Chess hesabınız ve hesaba bağlı verileriniz için silme talebi oluşturun.</p>
+      <div class="information">
+        <h2 data-text="impact">Hangi veriler etkilenir?</h2>
+        <p data-text="scope">Hesap profiliniz ve hesabınıza bağlı oyun, ilerleme ve analiz verileri silme kapsamındadır. Diğer oyuncuların maç kayıtları, kimliğiniz kaldırılarak korunabilir.</p>
+        <h2 data-text="before">Onaylamadan önce</h2>
+        <p data-text="premium">ALYAZMAM Chess hesabınızı silmeniz, Google Play aboneliğinizi otomatik olarak iptal etmez. Gelecekteki ücretlendirmeleri önlemek için aboneliğinizi Google Play üzerinden yönetebilirsiniz. Hesabınız silindiğinde uygulamadaki Premium erişiminiz sona erebilir.</p>
+        <a href="https://play.google.com/store/account/subscriptions?sku=chess_premium&amp;package=com.alyazmam.chess" target="_blank" rel="noopener noreferrer" data-text="managePremium">Aboneliği yönet</a>
+        <p data-text="irreversible">Hesap silme geri alınamaz. Google hesabınız etkilenmez ve Google Play satın alımları otomatik olarak iade edilmez.</p>
+      </div>
+    </aside>
+
+    <div class="actions">
+      <section class="card" id="tr" lang="tr">
+        <h2>Destek üzerinden hesap silme talebi</h2>
+        <p>Bu sayfa destek başvurusu içindir. Üretimde hesap silme henüz etkin değildir.</p>
+        <p>ALYAZMAM Chess hesabınız ve hesaba bağlı verileriniz için ALYAZMAM desteğine başvurun. Uygulamayı yeniden yüklemeniz gerekmez.</p>
+        <p><a class="primary" rel="noreferrer noopener" href="mailto:alyazmamdestek@gmail.com?subject=ALYAZMAM%20Chess%20-%20Account%20deletion">Silme talebini başlat</a></p>
+        <p>Parola, Firebase kimlik belirteci, tek kullanımlık doğrulama kodu veya işlem makbuzu göndermeyin.</p>
+        <p>Destek ekibi bir başvuru referansı verir. Hesap sahipliği ve silme onayı güvenli bir kanalda doğrulandıktan sonra talep işleme alınır. Kullanıcı adı, UID veya gönderen adresi tek başına yeterli değildir. Sonuç doğrulandığında size bildirilir.</p>
+        <p>Misafir hesabı için de başvurabilirsiniz. Mevcut oturumunuz açıksa doğrulama tamamlanana kadar oturumu koruyun. Destek ekibi hesap sahipliği doğrulanabilen talepleri işleme alır.</p>
+      </section>
+      <section class="card" id="en" lang="en">
+        <h2>Request account deletion through support</h2>
+        <p>This page is for contacting support. Production account deletion is currently disabled.</p>
+        <p>Contact ALYAZMAM support to request deletion of your ALYAZMAM Chess account and associated data. You can submit a request after uninstalling the app.</p>
+        <p><a class="primary" rel="noreferrer noopener" href="mailto:alyazmamdestek@gmail.com?subject=ALYAZMAM%20Chess%20-%20Account%20deletion">Start a deletion request</a></p>
+        <p>Keep passwords, Firebase identity tokens, one-time codes and deletion receipts private.</p>
+        <p>Support provides a case reference. Processing begins after ownership and consent are verified through a secure channel. A username, UID or sender address alone is insufficient. Support will tell you when the outcome is verified.</p>
+        <p>You can also open a case for a guest account. If the original guest session is available, keep it signed in until verification. Support processes requests with verified ownership.</p>
+        <p>Deletion is irreversible. It does not delete your Google account or automatically refund purchases or cancel your Google Play subscription.</p>
+        <a href="https://play.google.com/store/account/subscriptions?sku=chess_premium&amp;package=com.alyazmam.chess" rel="noreferrer noopener">Manage your subscription</a>
+      </section>
+    </div>
+  </main>
+  <footer><span>ALYAZMAM · ALYAZMAM Chess</span></footer>
+</body>
+</html>
